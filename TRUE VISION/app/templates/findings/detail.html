@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Finding #{{ finding.id }} – SentinelX{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="fw-bold mb-0">{{ finding.title }}</h2>
+        <p class="text-muted mb-0">Host: <span class="font-monospace">{{ finding.host_identifier }}</span> | Source Report: {{ finding.source_report }}</p>
+    </div>
+    <a href="{{ url_for('findings.list_findings') }}" class="btn btn-outline-secondary">Back to Findings</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">Raw Imported Finding Evidence (Read-Only)</div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4 text-muted">Severity</dt>
+                    <dd class="col-sm-8"><span class="badge bg-primary">{{ finding.severity }}</span> (Score: {{ '%.1f'|format(finding.score or 0.0) }})</dd>
+                    <dt class="col-sm-4 text-muted">Host Identifier</dt>
+                    <dd class="col-sm-8 font-monospace">{{ finding.host_identifier }}</dd>
+                    <dt class="col-sm-4 text-muted">Port / Service</dt>
+                    <dd class="col-sm-8">{{ finding.port or 'N/A' }} / {{ finding.service or 'N/A' }}</dd>
+                    <dt class="col-sm-4 text-muted">Imported Reference IDs</dt>
+                    <dd class="col-sm-8 font-monospace">{{ finding.reference_id or 'None provided in report' }}</dd>
+                    <dt class="col-sm-4 text-muted">Remediation Due Date</dt>
+                    <dd class="col-sm-8">{{ finding.due_date.strftime('%Y-%m-%d') if finding.due_date else 'Not set' }}</dd>
+                    <dt class="col-sm-4 text-muted">Resolved Timestamp</dt>
+                    <dd class="col-sm-8">{{ finding.resolved_date.strftime('%Y-%m-%d %H:%M UTC') if finding.resolved_date else 'Unresolved' }}</dd>
+                </dl>
+                <hr>
+                <h6 class="fw-bold">Imported Description</h6>
+                <p class="bg-light p-3 rounded border small mb-3">{{ finding.description or 'No description provided.' }}</p>
+                <h6 class="fw-bold">Recommended Solution / Mitigation</h6>
+                <p class="bg-light p-3 rounded border small mb-0">{{ finding.solution or 'No solution provided.' }}</p>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header">Administrator Remediation Notes ({{ finding.notes|length }})</div>
+            <div class="card-body">
+                {% for note in finding.notes %}
+                <div class="border-bottom pb-2 mb-2">
+                    <div class="d-flex justify-content-between small text-muted">
+                        <strong>{{ note.author }}</strong>
+                        <span>{{ note.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+                    </div>
+                    <div class="mt-1">{{ note.content }}</div>
+                </div>
+                {% else %}
+                <p class="text-muted small mb-0">No remediation notes added yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">Update Remediation Tracking</div>
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.status_state.label(class="form-label fw-semibold") }}
+                        {{ form.status_state(class="form-select") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.due_date.label(class="form-label fw-semibold") }}
+                        {{ form.due_date(class="form-control", type="date") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.note_content.label(class="form-label fw-semibold") }}
+                        {{ form.note_content(class="form-control", rows="4", placeholder="Document validation steps, patch references, or risk justification...") }}
+                    </div>
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-success fw-semibold py-2") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

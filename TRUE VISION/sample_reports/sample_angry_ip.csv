@@ -1,0 +1,7 @@
+# FICTIONAL DEMONSTRATION DATA FOR SENTINELX CAPSTONE TESTING ONLY
+# Generated for authorized lab validation. Contains no real host or vulnerability records.
+IP,Ping,Hostname,Ports,MAC,Vendor
+192.168.10.1,1 ms,demo-gateway.local,"53, 80, 443",00:1A:2B:3C:4D:01,DemoNet Appliances Inc.
+192.168.10.25,2 ms,demo-fileserver.local,"22, 139, 445",00:1A:2B:3C:4D:02,Example Storage Corp.
+192.168.10.40,4 ms,demo-workstation.local,"3389, 8080",00:1A:2B:3C:4D:03,SampleClient Systems
+192.168.10.99,Timed out,demo-offline-printer.local,"",00:1A:2B:3C:4D:04,Fictional Print Co.

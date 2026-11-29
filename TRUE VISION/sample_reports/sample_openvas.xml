@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FICTIONAL DEMONSTRATION DATA FOR SENTINELX CAPSTONE TESTING ONLY -->
+<!-- Uses fictional reference labels (DEMO-REF-xxx) instead of real CVE identifiers -->
+<report id="fictional-demo-report-001">
+    <results>
+        <result id="demo-res-1">
+            <name>[FICTIONAL DEMO] Unencrypted HTTP Administration Interface Exposed</name>
+            <host>192.168.10.1</host>
+            <port>80/tcp</port>
+            <threat>Medium</threat>
+            <severity>5.3</severity>
+            <nvt oid="1.3.6.1.4.1.99999.101">
+                <refs>
+                    <ref type="demo" id="DEMO-REF-001"/>
+                </refs>
+            </nvt>
+            <description>FICTIONAL DEMONSTRATION FINDING: The management web interface on port 80/tcp transmits session data over cleartext HTTP. Reference DEMO-REF-001 requires administrator validation.</description>
+            <solution>Configure the appliance to redirect all administration traffic to HTTPS (443/tcp) or disable cleartext HTTP management.</solution>
+        </result>
+        <result id="demo-res-2">
+            <name>[FICTIONAL DEMO] Legacy File Sharing Protocol Signing Disabled</name>
+            <host>192.168.10.25</host>
+            <port>445/tcp</port>
+            <threat>High</threat>
+            <severity>7.5</severity>
+            <nvt oid="1.3.6.1.4.1.99999.102">
+                <refs>
+                    <ref type="demo" id="DEMO-REF-002"/>
+                </refs>
+            </nvt>
+            <description>FICTIONAL DEMONSTRATION FINDING: Packet signing is not enforced on the SMB file sharing service. Reference DEMO-REF-002 is provided for capstone workflow testing only.</description>
+            <solution>Enable mandatory SMB packet signing in the file server configuration policy and verify client compatibility.</solution>
+        </result>
+        <result id="demo-res-3">
+            <name>[FICTIONAL DEMO] Deprecated TLS Cipher Suite Offered on Unlinked Hostname</name>
+            <host>unlinked-demo-printer.local</host>
+            <port>443/tcp</port>
+            <threat>Low</threat>
+            <severity>3.7</severity>
+            <nvt oid="1.3.6.1.4.1.99999.103">
+                <refs>
+                    <ref type="demo" id="DEMO-REF-003"/>
+                </refs>
+            </nvt>
+            <description>FICTIONAL DEMONSTRATION FINDING: The service advertises legacy cipher suites. Reference DEMO-REF-003 demonstrates findings stored with host_identifier when no matching Asset record exists yet.</description>
+            <solution>Update the TLS configuration on the device to restrict cipher suites to modern AEAD algorithms.</solution>
+        </result>
+    </results>
+</report>

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Import Center & Local Scanner – SentinelX{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold mb-0">Report Import Center &amp; Safe Local Nmap Scanner</h2>
+    <p class="text-muted mb-0">Ingest Angry IP CSV, Nmap XML, or OpenVAS XML reports, or run an authorized private-subnet discovery scan.</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">Upload Assessment Report (.csv or .xml)</div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.report_type.label(class="form-label fw-semibold") }}
+                        {{ form.report_type(class="form-select") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.report_file.label(class="form-label fw-semibold") }}
+                        {{ form.report_file(class="form-control") }}
+                        <div class="form-text">Accepted extensions: <code>.csv</code>, <code>.xml</code> (Max size: 16 MB). Stored outside public static folders.</div>
+                    </div>
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-primary fw-semibold py-2") }}
+                    </div>
+                </form>
+
+                <hr class="my-4">
+                <h6 class="fw-bold mb-2">Fictional Demonstration Sample Reports</h6>
+                <p class="small text-muted mb-2">Download safe fictional sample files for testing and capstone demonstration:</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('scanner.download_sample', filename='sample_angry_ip.csv') }}" class="btn btn-sm btn-outline-secondary">sample_angry_ip.csv</a>
+                    <a href="{{ url_for('scanner.download_sample', filename='sample_nmap.xml') }}" class="btn btn-sm btn-outline-secondary">sample_nmap.xml</a>
+                    <a href="{{ url_for('scanner.download_sample', filename='sample_openvas.xml') }}" class="btn btn-sm btn-outline-secondary">sample_openvas.xml</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100 border-primary">
+            <div class="card-header bg-primary text-white">Optional Local Nmap Discovery Scanner</div>
+            <div class="card-body">
+                <p class="small text-muted">
+                    Permits RFC1918 private IPv4 targets only (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, max subnet size <code>/24</code>). Public, loopback, multicast, and IPv6 addresses are rejected. Report imports remain available even if Nmap is not installed.
+                </p>
+                <form method="POST" action="{{ url_for('scanner.run_scan') }}" id="local-scan-form" novalidate>
+                    {{ scan_form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ scan_form.target_range.label(class="form-label fw-semibold") }}
+                        {{ scan_form.target_range(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ scan_form.scan_preset.label(class="form-label fw-semibold") }}
+                        {{ scan_form.scan_preset(class="form-select") }}
+                    </div>
+                    <div class="mb-3 form-check p-3 bg-light border rounded">
+                        {{ scan_form.authorization_confirmed(class="form-check-input ms-0 me-2") }}
+                        {{ scan_form.authorization_confirmed.label(class="form-check-label fw-semibold text-danger small") }}
+                    </div>
+                    <div class="d-grid">
+                        {{ scan_form.submit(class="btn btn-success fw-semibold py-2") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header">Import Audit Log</div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Filename</th>
+                        <th>Report Type</th>
+                        <th>Status</th>
+                        <th>Timestamp</th>
+                        <th>Diagnostic / Error Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reports %}
+                    <tr>
+                        <td class="fw-semibold">{{ r.filename }}</td>
+                        <td><span class="badge bg-secondary">{{ r.source_type }}</span></td>
+                        <td>
+                            {% if r.status == 'Success' %}
+                            <span class="badge bg-success">Success</span>
+                            {% else %}
+                            <span class="badge bg-danger">Failed</span>
+                            {% endif %}
+                        </td>
+                        <td class="small text-muted">{{ r.import_time.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td class="small text-danger">{{ r.error_message or '-' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">No import attempts recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sign In – SentinelX{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">SentinelX Administrator Sign In</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.username.label(class="form-label fw-semibold") }}
+                        {{ form.username(class="form-control", placeholder="Enter admin username") }}
+                        {% for err in form.username.errors %}
+                        <div class="text-danger small mt-1">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.password.label(class="form-label fw-semibold") }}
+                        {{ form.password(class="form-control", placeholder="Enter password") }}
+                        {% for err in form.password.errors %}
+                        <div class="text-danger small mt-1">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="d-grid mt-4">
+                        {{ form.submit(class="btn btn-primary fw-semibold py-2") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

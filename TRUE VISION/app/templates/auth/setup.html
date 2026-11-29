@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}First-Run Admin Setup – SentinelX{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Initialize Local Administrator Account</h5>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted small">
+                    Welcome to SentinelX. Create your single local administrator account to protect this console. Once created, this setup page is permanently locked.
+                </p>
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.username.label(class="form-label fw-semibold") }}
+                        {{ form.username(class="form-control", placeholder="e.g. admin") }}
+                        {% for err in form.username.errors %}
+                        <div class="text-danger small mt-1">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.password.label(class="form-label fw-semibold") }}
+                        {{ form.password(class="form-control", placeholder="Minimum 6 characters") }}
+                        {% for err in form.password.errors %}
+                        <div class="text-danger small mt-1">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.confirm_password.label(class="form-label fw-semibold") }}
+                        {{ form.confirm_password(class="form-control", placeholder="Re-enter password") }}
+                        {% for err in form.confirm_password.errors %}
+                        <div class="text-danger small mt-1">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="d-grid mt-4">
+                        {{ form.submit(class="btn btn-primary fw-semibold py-2") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

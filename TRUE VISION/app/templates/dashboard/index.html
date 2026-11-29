@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – SentinelX{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark mb-0">Security Assessment Dashboard</h2>
+        <p class="text-muted mb-0">Private Network Inventory, Imported Observations &amp; Remediation Progress</p>
+    </div>
+    <a href="{{ url_for('scanner.import_center') }}" class="btn btn-primary">Import Report / Run Scan</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-primary border-4">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Total Assets</div>
+                <div class="display-6 fw-bold text-primary my-1">{{ total_assets }}</div>
+                <div class="small text-success">Active (Up): <strong>{{ active_assets }}</strong></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-danger border-4">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Critical &amp; High Findings</div>
+                <div class="display-6 fw-bold text-danger my-1">{{ severity_counts['Critical'] + severity_counts['High'] }}</div>
+                <div class="small text-muted">Critical: {{ severity_counts['Critical'] }} | High: {{ severity_counts['High'] }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-warning border-4">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Medium, Low &amp; Info</div>
+                <div class="display-6 fw-bold text-warning my-1">{{ severity_counts['Medium'] + severity_counts['Low'] + severity_counts['Info'] }}</div>
+                <div class="small text-muted">Med: {{ severity_counts['Medium'] }} | Low: {{ severity_counts['Low'] }} | Info: {{ severity_counts['Info'] }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-success border-4">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Open Remediation Items</div>
+                <div class="display-6 fw-bold text-success my-1">{{ open_remediations }}</div>
+                <div class="small text-muted">Status: New, Reviewing, In Progress</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Recently Imported Reports</span>
+                <a href="{{ url_for('scanner.import_center') }}" class="btn btn-sm btn-outline-primary">Manage Imports</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th>Filename</th>
+                                <th>Source</th>
+                                <th>Status</th>
+                                <th>Imported At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rep in recent_reports %}
+                            <tr>
+                                <td class="fw-semibold">{{ rep.filename }}</td>
+                                <td><span class="badge bg-secondary">{{ rep.source_type }}</span></td>
+                                <td>
+                                    {% if rep.status == 'Success' %}
+                                    <span class="badge bg-success">Success</span>
+                                    {% else %}
+                                    <span class="badge bg-danger" title="{{ rep.error_message }}">Failed</span>
+                                    {% endif %}
+                                </td>
+                                <td class="small text-muted">{{ rep.import_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">No reports imported yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">Recent Console Activity</div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th>Action</th>
+                                <th>Details</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for act in recent_activities %}
+                            <tr>
+                                <td class="fw-semibold">{{ act.action }}</td>
+                                <td class="small">{{ act.details }}</td>
+                                <td class="small text-muted">{{ act.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center py-4 text-muted">No recent activity logged.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-info">
+    <div class="card-body bg-light">
+        <h6 class="fw-bold text-primary mb-1">Future Enhancement Note: Router-Connected-Device Integration</h6>
+        <p class="small text-muted mb-0">
+            Direct router-connected-device integration is not implemented in Version 1. Querying DHCP leases or ARP tables directly from gateway hardware requires separate testing and vendor-supported router APIs. SentinelX Version 1 relies on validated report imports (Angry IP Scanner CSV, Nmap XML, Greenbone/OpenVAS XML) and optional safe local Nmap discovery.
+        </p>
+    </div>
+</div>
+{% endblock %}

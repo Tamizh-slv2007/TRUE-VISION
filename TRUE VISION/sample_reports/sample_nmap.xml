@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FICTIONAL DEMONSTRATION DATA FOR SENTINELX CAPSTONE TESTING ONLY -->
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sT -p 21,22,23,25,53,80,110,139,443,445,1433,3306,3389,8080 -oX sample_nmap.xml 192.168.10.0/24" start="1730000000" version="7.94">
+    <host>
+        <status state="up" reason="arp-response"/>
+        <address addr="192.168.10.1" addrtype="ipv4"/>
+        <address addr="00:1A:2B:3C:4D:01" addrtype="mac" vendor="DemoNet Appliances Inc."/>
+        <hostnames>
+            <hostname name="demo-gateway.local" type="PTR"/>
+        </hostnames>
+        <ports>
+            <port protocol="tcp" portid="53">
+                <state state="open" reason="syn-ack"/>
+                <service name="domain" product="DemoDNS" version="1.0-fictional"/>
+            </port>
+            <port protocol="tcp" portid="80">
+                <state state="open" reason="syn-ack"/>
+                <service name="http" product="DemoWebAdmin" version="2.4-fictional"/>
+            </port>
+            <port protocol="tcp" portid="443">
+                <state state="open" reason="syn-ack"/>
+                <service name="https" product="DemoWebAdmin SSL" version="2.4-fictional"/>
+            </port>
+        </ports>
+    </host>
+    <host>
+        <status state="up" reason="arp-response"/>
+        <address addr="192.168.10.25" addrtype="ipv4"/>
+        <address addr="00:1A:2B:3C:4D:02" addrtype="mac" vendor="Example Storage Corp."/>
+        <hostnames>
+            <hostname name="demo-fileserver.local" type="PTR"/>
+        </hostnames>
+        <ports>
+            <port protocol="tcp" portid="22">
+                <state state="open" reason="syn-ack"/>
+                <service name="ssh" product="FictionalSSH" version="9.0-demo"/>
+            </port>
+            <port protocol="tcp" portid="445">
+                <state state="open" reason="syn-ack"/>
+                <service name="microsoft-ds" product="DemoSamba" version="4.0-fictional"/>
+            </port>
+        </ports>
+    </host>
+</nmaprun>

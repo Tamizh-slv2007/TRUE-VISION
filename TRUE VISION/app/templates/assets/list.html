@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Asset Inventory – SentinelX{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="fw-bold mb-0">Discovered Asset Inventory</h2>
+        <p class="text-muted mb-0">Authorized private network hosts and port observations</p>
+    </div>
+    <a href="{{ url_for('scanner.import_center') }}" class="btn btn-primary">Import Discovery Data</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-4">
+                <label for="q" class="form-label small fw-semibold">Search IP / Hostname / MAC / Vendor</label>
+                <input type="text" id="q" name="q" class="form-control" value="{{ search_q }}" placeholder="e.g. 192.168.1.10 or fileserver">
+            </div>
+            <div class="col-md-3">
+                <label for="status" class="form-label small fw-semibold">Host Status</label>
+                <select id="status" name="status" class="form-select">
+                    <option value="">All Statuses</option>
+                    <option value="up" {% if status_filter == 'up' %}selected{% endif %}>Up (Active)</option>
+                    <option value="down" {% if status_filter == 'down' %}selected{% endif %}>Down</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="source" class="form-label small fw-semibold">Discovery Source</label>
+                <select id="source" name="source" class="form-select">
+                    <option value="">All Sources</option>
+                    {% for s in sources %}
+                    <option value="{{ s }}" {% if source_filter == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+                <a href="{{ url_for('assets.list_assets') }}" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>IP Address</th>
+                        <th>Hostname</th>
+                        <th>MAC Address</th>
+                        <th>Vendor</th>
+                        <th>Status</th>
+                        <th>Observed Ports</th>
+                        <th>Source</th>
+                        <th>Imported Date</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for asset in assets %}
+                    <tr>
+                        <td class="font-monospace fw-bold">{{ asset.ip_address }}</td>
+                        <td>{{ asset.hostname or '-' }}</td>
+                        <td class="font-monospace small">{{ asset.mac_address or '-' }}</td>
+                        <td>{{ asset.vendor or '-' }}</td>
+                        <td>
+                            {% if asset.status == 'up' %}
+                            <span class="badge bg-success">up</span>
+                            {% else %}
+                            <span class="badge bg-secondary">{{ asset.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td><span class="badge bg-info text-dark">{{ asset.ports|length }} ports</span></td>
+                        <td><span class="badge bg-light text-dark border">{{ asset.source }}</span></td>
+                        <td class="small text-muted">{{ asset.import_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <a href="{{ url_for('assets.detail', asset_id=asset.id) }}" class="btn btn-sm btn-outline-primary">View Host</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center py-4 text-muted">No matching assets found. Import a CSV/XML report or run a safe local scan.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
